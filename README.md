@@ -23,6 +23,8 @@ or readiness score.
 **A passing check verifies a declaration or file's presence. It does not mean
 tests ran, CI works, a runtime is compatible, or evidence is current.**
 
+[Watch the 45-second terminal example](https://raw.githubusercontent.com/No3214/repo-contract-check/main/docs/walkthrough.mp4) · [Read the same example below](#keep-the-rule-fixed)
+
 ## Quickstart
 
 Clone the repository, then install into your chosen Python 3.11+ environment.
@@ -69,8 +71,21 @@ because the declared verification entry is missing:
 repo-contract-check check examples/contracts.failing.json --roots examples/roots.example.json --format json
 ```
 
-Run the original contract again to return to six passing checks. No example file
-is modified by either command.
+### Keep the rule fixed
+
+Why did it fail? The six passing checks never asked for
+`/scripts/not-configured`. Keep the failing rule fixed and change only that
+entry in a temporary copy:
+
+```sh
+python examples/walkthrough.py
+```
+
+The same rule reports `value_missing` (exit 1), then `empty_string` (exit 1)
+for whitespace, then `nonempty_string` (exit 0). The walkthrough checks those
+three outcomes and exits successfully only if they match. It leaves the
+examples intact. The checker reads the declaration without running the script.
+Exit 2 means the checker could not complete a valid inspection.
 
 ## Declare your own contracts
 
